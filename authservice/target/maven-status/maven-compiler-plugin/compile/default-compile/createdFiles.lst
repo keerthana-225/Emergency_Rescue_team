@@ -1,0 +1,7 @@
+com\aegis\authservice\service\JwtService.class
+com\aegis\authservice\AuthserviceApplication.class
+com\aegis\authservice\config\SecurityConfig.class
+com\aegis\authservice\repository\UserRepository.class
+com\aegis\authservice\entity\User.class
+com\aegis\authservice\ServletInitializer.class
+com\aegis\authservice\controller\AuthController.class
