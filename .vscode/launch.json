@@ -1,0 +1,82 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Eureka Server",
+            "request": "launch",
+            "mainClass": "com.emergency.eureka.EurekaServerApplication",
+            "projectName": "eureka-server",
+            "env": {
+                "SERVER_PORT": "9000"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Auth Service",
+            "request": "launch",
+            "mainClass": "com.aegis.authservice.AuthserviceApplication",
+            "projectName": "authservice",
+            "env": {
+                "SERVER_PORT": "8084",
+                "DB_USER": "postgres",
+                "DB_PASSWORD": "postgres",
+                "EUREKA_URL": "http://localhost:9000/eureka/",
+                "JWT_SECRET": "local-development-only-secret-change-before-deployment-123456"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Incident Service",
+            "request": "launch",
+            "mainClass": "com.emergency.incident.IncidentServiceApplication",
+            "projectName": "incident-service",
+            "env": {
+                "SERVER_PORT": "8081",
+                "DB_USER": "postgres",
+                "DB_PASSWORD": "postgres",
+                "EUREKA_URL": "http://localhost:9000/eureka/",
+                "JWT_SECRET": "local-development-only-secret-change-before-deployment-123456"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Resource Service",
+            "request": "launch",
+            "mainClass": "com.emergency.resource.ResourceServiceApplication",
+            "projectName": "resource-service",
+            "env": {
+                "SERVER_PORT": "8082",
+                "DB_USER": "postgres",
+                "DB_PASSWORD": "postgres",
+                "EUREKA_URL": "http://localhost:9000/eureka/",
+                "JWT_SECRET": "local-development-only-secret-change-before-deployment-123456"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Response Service",
+            "request": "launch",
+            "mainClass": "com.emergency.response.ResponseServiceApplication",
+            "projectName": "response-service",
+            "env": {
+                "SERVER_PORT": "8083",
+                "DB_USER": "postgres",
+                "DB_PASSWORD": "postgres",
+                "EUREKA_URL": "http://localhost:9000/eureka/",
+                "JWT_SECRET": "local-development-only-secret-change-before-deployment-123456"
+            }
+        },
+        {
+            "type": "java",
+            "name": "API Gateway",
+            "request": "launch",
+            "mainClass": "com.emergency.gateway.GatewayApplication",
+            "projectName": "gateway",
+            "env": {
+                "SERVER_PORT": "8080",
+                "EUREKA_URL": "http://localhost:9000/eureka/"
+            }
+        }
+    ]
+}

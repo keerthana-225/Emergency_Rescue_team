@@ -1,0 +1,87 @@
+@gateway = http://localhost:8080
+@username = responder-demo
+@password = ChangeThisPassword123!
+@authToken = {{login.response.body}}
+@incidentId = {{createIncident.response.body.$.id}}
+@responseId = {{createResponse.response.body.$.id}}
+
+### Gateway health
+GET {{gateway}}/actuator/health
+
+### Eureka dashboard health
+GET http://localhost:9000/actuator/health
+
+### Register a responder (use a unique username for each registration)
+# @name register
+POST {{gateway}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+### Log in and issue a JWT
+# @name login
+POST {{gateway}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+### Protected endpoint without a JWT (expected: 401 Unauthorized)
+GET {{gateway}}/incidents
+
+### Create an incident
+# @name createIncident
+POST {{gateway}}/incidents
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "type": "FIRE",
+  "location": "Demo location",
+  "description": "REST Client end-to-end test"
+}
+
+### List incidents
+GET {{gateway}}/incidents
+Authorization: Bearer {{authToken}}
+
+### Add a resource
+# @name createResource
+POST {{gateway}}/resources
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "resourceType": "AMBULANCE",
+  "resourceName": "Demo ambulance",
+  "location": "Demo location"
+}
+
+### List available resources
+GET {{gateway}}/resources/available
+Authorization: Bearer {{authToken}}
+
+### Assign a responder to the created incident
+# @name createResponse
+POST {{gateway}}/responses
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "incidentId": {{incidentId}},
+  "responderName": "{{username}}",
+  "responderType": "PARAMEDIC"
+}
+
+### List responses for the created incident
+GET {{gateway}}/responses/incident/{{incidentId}}
+Authorization: Bearer {{authToken}}
+
+### Update response status (replace with an accepted status as required)
+PUT {{gateway}}/responses/{{responseId}}/status?status=EN_ROUTE
+Authorization: Bearer {{authToken}}
